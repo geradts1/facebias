@@ -11,3 +11,4 @@ __pycache__/
 *.npy
 *.csv
 *.csv.gz
+!paper/figures/*.png
