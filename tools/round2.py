@@ -231,6 +231,7 @@ def cmd_fair(a):
                    ("Fair Score Normalization", two_fold(fsn_scores, E, P)),
                    ("FairCal", two_fold(faircal_scores, E, P))]
         for meth, sc in methods:
+            sc = np.where(np.isfinite(sc) & np.isfinite(raw), sc, np.nan)
             rm.analyse(P, sc, name, "original", meth, rows, srows)
             log(f"{a.set} {name}: {meth} done")
         del E
